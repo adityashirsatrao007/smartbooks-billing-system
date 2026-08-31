@@ -1,8 +1,12 @@
 <?php require_once 'includes/header.php';
 
-$id = (int)$_GET['id'];
+$id = (int)($_GET['id'] ?? 0);
 $invoice = $conn->query("SELECT i.*, c.name as customer_name, c.email as customer_email, c.phone as customer_phone, c.address as customer_address 
                          FROM invoices i JOIN customers c ON i.customer_id=c.id WHERE i.id=$id")->fetch_assoc();
+if (!$invoice) {
+    setMessage('error', 'Invoice not found');
+    redirect('invoices.php');
+}
 $items = $conn->query("SELECT * FROM invoice_items WHERE invoice_id=$id");
 ?>
 
