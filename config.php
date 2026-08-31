@@ -1,21 +1,19 @@
 <?php
 // Database configuration
-// XAMPP default: root with no password
-// TODO: move credentials to .env file for production deployment
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'billing_system');
+// Supports both local (XAMPP) and Railway deployment
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
+define('DB_NAME', getenv('DB_NAME') ?: 'billing_system');
 
 // Site configuration
 define('SITE_NAME', 'SmartBooks');
-define('SITE_URL', 'http://localhost/billing-invoice-system');
-define('CURRENCY', '₹'); // using actual rupee symbol now
+define('SITE_URL', getenv('SITE_URL') ?: 'http://localhost/billing-invoice-system');
+define('CURRENCY', '₹');
 
 // Database connection
 $conn = new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
 if ($conn->connect_error) {
-    // TODO: add proper error logging instead of just dying
     die("Connection failed: " . $conn->connect_error);
 }
 $conn->set_charset("utf8mb4");

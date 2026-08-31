@@ -1,0 +1,13 @@
+{
+  "name": "adityashirsatrao007/smartbooks-billing-system",
+  "description": "SmartBooks - Billing & Invoice Management System with AI",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "ext-mysqli": "*",
+    "ext-mbstring": "*"
+  },
+  "autoload": {
+    "files": ["config.php"]
+  }
+}
