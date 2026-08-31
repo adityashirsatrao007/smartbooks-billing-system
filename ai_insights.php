@@ -10,7 +10,7 @@ while ($row = $allExpenses->fetch_assoc()) {
 
 // monthly expense breakdown
 $monthlyExpenses = $conn->query("
-    SELECT DATE_FORMAT(expense_date, '%Y-%m') as month_key, 
+    SELECT TO_CHAR(expense_date, 'YYYY-MM') as month_key, 
            SUM(amount) as total,
            category,
            COUNT(*) as count
@@ -153,7 +153,7 @@ while ($inv = $recentInvoices->fetch_assoc()) {
     <?php
     // revenue forecast
     $revMonthly = $conn->query("
-        SELECT DATE_FORMAT(invoice_date, '%Y-%m') as m, SUM(total) as t 
+        SELECT TO_CHAR(invoice_date, 'YYYY-MM') as m, SUM(total) as t 
         FROM invoices WHERE status='paid' GROUP BY m ORDER BY m ASC
     ");
     $revTotals = [];
@@ -162,7 +162,7 @@ while ($inv = $recentInvoices->fetch_assoc()) {
     
     // expense forecast
     $expMonthly = $conn->query("
-        SELECT DATE_FORMAT(expense_date, '%Y-%m') as m, SUM(amount) as t 
+        SELECT TO_CHAR(expense_date, 'YYYY-MM') as m, SUM(amount) as t 
         FROM expenses GROUP BY m ORDER BY m ASC
     ");
     $expTotals = [];

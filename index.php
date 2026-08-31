@@ -11,7 +11,7 @@ $recentInvoices = $conn->query("SELECT i.*, c.name as customer_name FROM invoice
 
 // AI Insights - monthly revenue for forecasting
 $monthlyRevenue = $conn->query("
-    SELECT DATE_FORMAT(invoice_date, '%Y-%m') as month_key, SUM(total) as total 
+    SELECT TO_CHAR(invoice_date, 'YYYY-MM') as month_key, SUM(total) as total 
     FROM invoices WHERE status='paid' 
     GROUP BY month_key ORDER BY month_key ASC
 ");
