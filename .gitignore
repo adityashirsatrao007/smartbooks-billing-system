@@ -1,0 +1,16 @@
+# Billing & Invoice System
+# ignore everything except php files and sql for now
+# added this after accidentally committing .env once
+
+node_modules/
+.env
+.DS_Store
+Thumbs.db
+*.log
+uploads/*
+!uploads/.gitkeep
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
