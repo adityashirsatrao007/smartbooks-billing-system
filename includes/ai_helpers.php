@@ -171,6 +171,7 @@ function topSpendingCategories($conn, $limit = 5) {
         LIMIT $limit
     ");
     
+    if (!$result) return [];
     return $result->fetch_all(PDO::FETCH_ASSOC);
 }
 

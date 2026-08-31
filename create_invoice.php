@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $conn->query("INSERT INTO invoices (invoice_number, customer_id, user_id, invoice_date, due_date, subtotal, tax_rate, tax_amount, discount, total, notes) 
                   VALUES ('$invoice_number', $customer_id, {$_SESSION['user_id']}, '$invoice_date', '$due_date', $subtotal, $tax_rate, $tax_amount, $discount, $total, '$notes')");
     
-    $invoice_id = $conn->insert_id;
+    $invoice_id = $conn->insert_id();
     
     foreach ($items as $item) {
         $conn->query("INSERT INTO invoice_items (invoice_id, product_id, description, quantity, unit_price, total) 
