@@ -16,3 +16,4 @@ uploads/*
 *~
 composer.lock
 vendor/
+public/index.php.bak
